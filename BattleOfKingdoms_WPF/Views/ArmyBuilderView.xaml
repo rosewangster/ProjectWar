@@ -1,0 +1,297 @@
+<UserControl x:Class="BattleOfKingdoms.Views.ArmyBuilderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:BattleOfKingdoms.ViewModels"
+             xmlns:helpers="clr-namespace:BattleOfKingdoms.Helpers"
+             xmlns:ctrl="clr-namespace:BattleOfKingdoms.Controls"
+             Background="{StaticResource BackgroundDeepBrush}">
+
+    <UserControl.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <helpers:InverseBoolToVisibilityConverter x:Key="InvBoolToVis"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="52"/>
+        </Grid.RowDefinitions>
+
+        <!-- ── ОСНОВНАЯ ОБЛАСТЬ ──────────────────────────────────────── -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>   <!-- Армия А -->
+                <ColumnDefinition Width="*"/>      <!-- Каталог -->
+                <ColumnDefinition Width="320"/>   <!-- Армия Б -->
+            </Grid.ColumnDefinitions>
+
+            <!-- ══ АРМИЯ А ══ -->
+            <Border Grid.Column="0"
+                    Background="{StaticResource BackgroundDarkBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,1,0"
+                    Padding="16,20,16,16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Заголовок армии А -->
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Right"
+                                    Background="{StaticResource BackgroundSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderGoldBrush}" BorderThickness="1"
+                                    Padding="8,4">
+                                <TextBlock Text="{Binding ArmyABudgetText}"
+                                           FontFamily="{StaticResource CinzelFont}"
+                                           FontSize="13"
+                                           Foreground="{StaticResource GoldBrush}"/>
+                            </Border>
+                            <!-- Имя армии — задаётся в предыдущем экране -->
+                            <TextBlock Text="{Binding ArmyAName}"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="{StaticResource GoldBrush}"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding ArmyAUnitCount, StringFormat='⚔ Скрещённые мечи · {0} юнитов'}"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+<!-- Список юнитов армии А -->
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" CanContentScroll="False">
+                        <ItemsControl ItemsSource="{Binding ArmyAUnits}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:ArmySlotViewModel}">
+                                    <ctrl:UnitListCard
+                                        SlotIndex="{Binding SlotIndex}"
+                                        UnitName="{Binding Name}"
+                                        Ability="{Binding Ability}"
+                                        Hp="{Binding Hp}"
+                                        Atk="{Binding Atk}"
+                                        Def="{Binding Def}"
+                                        Cost="{Binding Cost}"
+                                        RemoveCommand="{Binding DataContext.RemoveFromArmyACommand,
+                                                         RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        RemoveCommandParameter="{Binding}"
+                                        IsArmyA="True"
+                                        Power="{Binding Power}"
+                                        Tag="{Binding}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock Grid.Row="3"
+                               Text=""
+                               Style="{StaticResource LabelText}"
+                               TextWrapping="Wrap"
+                               FontSize="9"
+                               Foreground="{StaticResource TextDimBrush}"
+                               Margin="0,8,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- ══ КАТАЛОГ ЮНИТОВ ══ -->
+            <Border Grid.Column="1"
+                    Background="{StaticResource BackgroundMidBrush}"
+                    Padding="20,20,20,16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,16">
+                        <TextBlock Text="ПЕРЕТАЩИТЕ В АРМИЮ"
+                                   DockPanel.Dock="Right"
+                                   Style="{StaticResource LabelText}"
+                                   FontSize="10"
+                                   Foreground="{StaticResource TextDimBrush}"
+                                   VerticalAlignment="Bottom"/>
+                        <TextBlock Text="Доступные юниты"
+                                   Style="{StaticResource HeadingText}"
+                                   FontSize="22"/>
+                    </DockPanel>
+
+                    <!-- Ошибка бюджета -->
+                    <Border Grid.Row="1"
+                            Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}"
+                            Background="#33FF4444"
+                            BorderBrush="{StaticResource DamageBrush}"
+                            BorderThickness="1"
+                            Padding="12,6"
+                            Margin="0,0,0,12">
+                        <TextBlock Text="{Binding Error}"
+                                   Foreground="{StaticResource DamageBrush}"
+                                   FontSize="12"/>
+                    </Border>
+
+                    <!-- Сетка карточек юнитов (2 колонки) -->
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" CanContentScroll="False">
+                        <ItemsControl ItemsSource="{Binding Catalog}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2" HorizontalAlignment="Stretch"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:UnitTypeInfo}">
+                                    <ctrl:CatalogUnitCard
+                                        UnitInfo="{Binding}"
+                                        AddToArmyACommand="{Binding DataContext.AddToArmyACommand,
+                                                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        AddToArmyBCommand="{Binding DataContext.AddToArmyBCommand,
+                                                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        Margin="4"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- ══ АРМИЯ Б ══ -->
+            <Border Grid.Column="2"
+                    Background="{StaticResource BackgroundDarkBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1,0,0,0"
+                    Padding="16,20,16,16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Заголовок армии Б -->
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Right"
+                                    Background="{StaticResource BackgroundSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderGoldBrush}" BorderThickness="1"
+                                    Padding="8,4">
+                                <TextBlock Text="{Binding ArmyBBudgetText}"
+                                           FontFamily="{StaticResource CinzelFont}"
+                                           FontSize="13"
+                                           Foreground="{StaticResource GoldBrush}"/>
+                            </Border>
+                            <!-- Имя армии — задаётся в предыдущем экране -->
+                            <TextBlock Text="{Binding ArmyBName}"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       FontSize="22" FontWeight="Bold"
+                                       Foreground="{StaticResource ArmyBBrush}"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding ArmyBUnitCount, StringFormat='🏰 Башня · {0} юнитов'}"
+                                   Style="{StaticResource LabelText}"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+<ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" CanContentScroll="False">
+                        <ItemsControl ItemsSource="{Binding ArmyBUnits}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:ArmySlotViewModel}">
+                                    <ctrl:UnitListCard
+                                        SlotIndex="{Binding SlotIndex}"
+                                        UnitName="{Binding Name}"
+                                        Ability="{Binding Ability}"
+                                        Hp="{Binding Hp}"
+                                        Atk="{Binding Atk}"
+                                        Def="{Binding Def}"
+                                        Cost="{Binding Cost}"
+                                        RemoveCommand="{Binding DataContext.RemoveFromArmyBCommand,
+                                                         RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        RemoveCommandParameter="{Binding}"
+                                        IsArmyA="False"
+                                        Power="{Binding Power}"
+                                        Tag="{Binding}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock Grid.Row="3"
+                               Text=""
+                               Style="{StaticResource LabelText}"
+                               TextWrapping="Wrap"
+                               FontSize="9"
+                               Foreground="{StaticResource TextDimBrush}"
+                               Margin="0,8,0,0"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ── НИЖНЯЯ ПАНЕЛЬ — построение и действия ── -->
+        <Border Grid.Row="1"
+                Background="{StaticResource BackgroundDarkBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="16,0">
+            <DockPanel VerticalAlignment="Center">
+
+                <!-- Выбор построения -->
+                <StackPanel DockPanel.Dock="Left"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="0,0,24,0">
+                    <TextBlock Text="ПОСТРОЕНИЕ:"
+                               Style="{StaticResource LabelText}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,16,0"/>
+                    <Button x:Name="NarrowBridgeBtn" Content="Узкий мост"
+                            Style="{StaticResource FormationTabButton}"
+                            Command="{Binding SelectNarrowBridgeCmd}"
+                           
+                            Tag="BridgeFormation"
+                            Margin="0,0,4,0"/>
+                    <Button x:Name="WideBridgeBtn" Content="Широкий мост · 3 бойца"
+                            Style="{StaticResource FormationTabButton}"
+                            Command="{Binding SelectWideBridgeCmd}"
+                           
+                            Tag="WideBridgeFormation"
+                            Margin="0,0,4,0"/>
+                    <Button x:Name="WallFormationBtn" Content="Стенка на стенку"
+                            Style="{StaticResource FormationTabButton}"
+                            Command="{Binding SelectWallCmd}"
+                           
+                            Tag="WallFormation"/>
+                </StackPanel>
+
+                <!-- Кнопки действий -->
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button Content="← НАЗАД"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding BackCommand}"
+                            Margin="0,0,8,0"/>
+                    <Button Content="⚄ СЛУЧАЙНАЯ А"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding RandomArmyACommand}"
+                            Margin="0,0,8,0"/>
+                    <Button Content="⚄ СЛУЧАЙНАЯ Б"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding RandomArmyBCommand}"
+                            Margin="0,0,8,0"/>
+                    <Button Content="✕ НАЧАТЬ БИТВУ"
+                            Style="{StaticResource AccentButton}"
+                            Command="{Binding StartBattleCommand}"
+                            FontSize="14"/>
+                </StackPanel>
+
+                <!-- Заполнитель -->
+                <Border/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

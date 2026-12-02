@@ -1,0 +1,160 @@
+{
+  "Army1": {
+    "Name": "\u0410\u0440\u043C\u0438\u044F A",
+    "Units": [
+      {
+        "Health": 18,
+        "AttackDamage": 0,
+        "Defense": 10,
+        "Cost": 50,
+        "Type": "GulyayGorod",
+        "IsAlive": true
+      },
+      {
+        "Health": 148,
+        "AttackDamage": 0,
+        "Defense": 10,
+        "Cost": 50,
+        "Type": "GulyayGorod",
+        "IsAlive": true
+      },
+      {
+        "Health": 38,
+        "AttackDamage": 7,
+        "Defense": 4,
+        "Cost": 60,
+        "Type": "Wizard",
+        "IsAlive": true
+      },
+      {
+        "Health": 42,
+        "AttackDamage": 10,
+        "Defense": 3,
+        "Cost": 40,
+        "Type": "Archer",
+        "IsAlive": true
+      },
+      {
+        "Health": 60,
+        "AttackDamage": 15,
+        "Defense": 5,
+        "Cost": 25,
+        "Type": "LightInfantry",
+        "IsAlive": true
+      },
+      {
+        "Health": 155,
+        "AttackDamage": 0,
+        "Defense": 10,
+        "Cost": 50,
+        "Type": "GulyayGorod",
+        "IsAlive": true
+      },
+      {
+        "Health": 55,
+        "AttackDamage": 4,
+        "Defense": 5,
+        "Cost": 60,
+        "Type": "Healer",
+        "IsAlive": true
+      }
+    ],
+    "TotalCost": 335
+  },
+  "Army2": {
+    "Name": "\u0410\u0440\u043C\u0438\u044F B",
+    "Units": [
+      {
+        "Health": 50,
+        "AttackDamage": 15,
+        "Defense": 5,
+        "Cost": 25,
+        "Type": "LightInfantry",
+        "IsAlive": true
+      },
+      {
+        "Health": 8,
+        "AttackDamage": 7,
+        "Defense": 4,
+        "Cost": 60,
+        "Type": "Wizard",
+        "IsAlive": true
+      },
+      {
+        "Health": 38,
+        "AttackDamage": 15,
+        "Defense": 5,
+        "Cost": 25,
+        "Type": "LightInfantry",
+        "IsAlive": true
+      },
+      {
+        "Health": 2,
+        "AttackDamage": 7,
+        "Defense": 4,
+        "Cost": 60,
+        "Type": "Wizard",
+        "IsAlive": true
+      },
+      {
+        "Health": 2,
+        "AttackDamage": 10,
+        "Defense": 3,
+        "Cost": 40,
+        "Type": "Archer",
+        "IsAlive": true
+      },
+      {
+        "Health": 38,
+        "AttackDamage": 7,
+        "Defense": 4,
+        "Cost": 60,
+        "Type": "Wizard",
+        "IsAlive": true
+      },
+      {
+        "Health": 30,
+        "AttackDamage": 15,
+        "Defense": 5,
+        "Cost": 25,
+        "Type": "LightInfantry",
+        "IsAlive": true
+      },
+      {
+        "Health": 145,
+        "AttackDamage": 0,
+        "Defense": 10,
+        "Cost": 50,
+        "Type": "GulyayGorod",
+        "IsAlive": true
+      },
+      {
+        "Health": 47,
+        "AttackDamage": 10,
+        "Defense": 3,
+        "Cost": 40,
+        "Type": "Archer",
+        "IsAlive": true
+      },
+      {
+        "Health": 60,
+        "AttackDamage": 4,
+        "Defense": 5,
+        "Cost": 60,
+        "Type": "Healer",
+        "IsAlive": true
+      },
+      {
+        "Health": 50,
+        "AttackDamage": 7,
+        "Defense": 4,
+        "Cost": 60,
+        "Type": "Wizard",
+        "IsAlive": true
+      }
+    ],
+    "TotalCost": 505
+  },
+  "RoundNumber": 9,
+  "SaveDate": "2026-04-27 18:26:42"
+}

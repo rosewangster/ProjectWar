@@ -1,0 +1,55 @@
+<Window x:Class="BattleOfKingdoms.Views.SaveNameDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сохранить игру" Width="420" Height="200"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False">
+
+    <Border Background="#F0121820"
+            BorderBrush="#C9A14A"
+            BorderThickness="1"
+            Padding="32,28">
+        <StackPanel>
+            <TextBlock Text="СОХРАНИТЬ ИГРУ"
+                       FontFamily="Palatino Linotype, Georgia, serif"
+                       FontSize="15" FontWeight="Bold"
+                       Foreground="#C9A14A" Margin="0,0,0,18"/>
+
+            <TextBlock Text="Название сохранения:"
+                       Foreground="#9A8B6A" FontSize="12" Margin="0,0,0,6"/>
+
+            <Border BorderBrush="#6A553080" BorderThickness="1" Background="#1AFFFFFF">
+                <TextBox x:Name="NameBox"
+                         Background="Transparent"
+                         Foreground="#E8D9B0"
+                         CaretBrush="#C9A14A"
+                         BorderThickness="0"
+                         Padding="10,8"
+                         FontFamily="Consolas" FontSize="13"
+                         SelectionBrush="#44C9A14A"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button x:Name="CancelBtn" Content="ОТМЕНА"
+                        Background="Transparent"
+                        Foreground="#9A8B6A"
+                        BorderBrush="#3A3428" BorderThickness="1"
+                        Padding="20,9" Margin="0,0,10,0" FontSize="12"
+                        FontFamily="Palatino Linotype, Georgia, serif"
+                        Cursor="Hand" Click="Cancel_Click"/>
+                <Button x:Name="SaveBtn" Content="💾  СОХРАНИТЬ"
+                        Background="#C9A14A"
+                        Foreground="#0A0C10"
+                        BorderThickness="0"
+                        Padding="20,9" FontSize="12" FontWeight="Bold"
+                        FontFamily="Palatino Linotype, Georgia, serif"
+                        Cursor="Hand" Click="Save_Click"
+                        IsDefault="True"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

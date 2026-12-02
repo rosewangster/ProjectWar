@@ -1,0 +1,73 @@
+{
+  "Army1": {
+    "Name": "\u0410\u0440\u043C\u0438\u044F A",
+    "Units": [
+      {
+        "Health": 30,
+        "AttackDamage": 25,
+        "Defense": 18,
+        "Cost": 50,
+        "Type": "HeavyInfantry",
+        "IsAlive": true,
+        "Buffs": [
+          "\u0429\u0438\u0442"
+        ]
+      }
+    ],
+    "TotalCost": 50
+  },
+  "Army2": {
+    "Name": "\u0410\u0440\u043C\u0438\u044F B",
+    "Units": [
+      {
+        "Health": 32,
+        "AttackDamage": 10,
+        "Defense": 3,
+        "Cost": 40,
+        "Type": "Archer",
+        "IsAlive": true,
+        "Buffs": []
+      },
+      {
+        "Health": 20,
+        "AttackDamage": 4,
+        "Defense": 5,
+        "Cost": 60,
+        "Type": "Healer",
+        "IsAlive": true,
+        "Buffs": []
+      },
+      {
+        "Health": 38,
+        "AttackDamage": 10,
+        "Defense": 3,
+        "Cost": 40,
+        "Type": "Archer",
+        "IsAlive": true,
+        "Buffs": []
+      },
+      {
+        "Health": 29,
+        "AttackDamage": 7,
+        "Defense": 4,
+        "Cost": 60,
+        "Type": "Wizard",
+        "IsAlive": true,
+        "Buffs": []
+      },
+      {
+        "Health": 200,
+        "AttackDamage": 0,
+        "Defense": 10,
+        "Cost": 50,
+        "Type": "GulyayGorod",
+        "IsAlive": true,
+        "Buffs": []
+      }
+    ],
+    "TotalCost": 250
+  },
+  "RoundNumber": 19,
+  "FormationType": "WideBridgeFormation",
+  "SaveDate": "2026-04-29 01:53:58"
+}

@@ -1,0 +1,359 @@
+<UserControl x:Class="BattleOfKingdoms.Views.BattleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:BattleOfKingdoms.ViewModels"
+             xmlns:ctrl="clr-namespace:BattleOfKingdoms.Controls"
+             xmlns:helpers="clr-namespace:BattleOfKingdoms.Helpers"
+             Background="{StaticResource BackgroundDeepBrush}"
+             Focusable="True" KeyDown="UserControl_KeyDown">
+
+    <UserControl.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <helpers:InverseBoolToVisibilityConverter x:Key="InvBoolToVis"/>
+        <helpers:IntToRomanConverter x:Key="ToRoman"/>
+        <helpers:FormationNameConverter x:Key="FormName"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>      <!-- 0: Шапка армий -->
+            <RowDefinition Height="Auto"/>      <!-- 1: Индикатор построения -->
+            <RowDefinition Height="*"/>         <!-- 2: Поле боя + сайдбар -->
+            <RowDefinition Height="5"/>         <!-- 3: Разделитель -->
+            <RowDefinition Height="160" MinHeight="40" MaxHeight="320"/>  <!-- 4: Журнал -->
+        </Grid.RowDefinitions>
+
+        <!-- ══ 0: ШАПКА АРМИЙ ══ -->
+        <Grid Grid.Row="0" Background="{StaticResource BackgroundDarkBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Армия А (без подсветки — обе армии ходят за раунд) -->
+            <Border Grid.Column="0"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" Margin="8" Padding="14,8">
+                <StackPanel>
+                    <TextBlock Text="{Binding ArmyAName}" Style="{StaticResource HeadingText}" FontSize="15"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
+                        <TextBlock Text="{Binding ArmyAAlive}" Style="{StaticResource BodyText}" FontSize="12"/>
+                        <TextBlock Text=" / " Style="{StaticResource BodyText}" FontSize="12"/>
+                        <TextBlock Text="{Binding ArmyATotal}" Style="{StaticResource BodyText}" FontSize="12"/>
+                        <TextBlock Text="{Binding ArmyAHpSum, StringFormat=' · ΣHP: {0}'}"
+                                   Style="{StaticResource BodyText}" FontSize="12"/>
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding ArmyAUnits}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:UnitViewModel}">
+                                <Rectangle Width="16" Height="7" Margin="1,0"
+                                           Fill="{StaticResource GoldBrush}"
+                                           Opacity="{Binding HpRatio}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Центр: раунд -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0">
+                <TextBlock Text="—" Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center" FontSize="12"/>
+                <TextBlock Text="{Binding RoundNumber, Converter={StaticResource ToRoman}}"
+                           FontFamily="{StaticResource CinzelFont}" FontSize="26" FontWeight="Bold"
+                           Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding FormationType, Converter={StaticResource FormName}}"
+                           Style="{StaticResource LabelText}" FontSize="9" HorizontalAlignment="Center"/>
+                <TextBlock Text="—" Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center" FontSize="12"/>
+            </StackPanel>
+
+            <!-- Армия Б -->
+            <Border Grid.Column="2"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" Margin="8" Padding="14,8">
+                <StackPanel HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding ArmyBName}" Style="{StaticResource HeadingText}"
+                               FontSize="15" HorizontalAlignment="Right"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,2,0,4">
+                        <TextBlock Text="{Binding ArmyBHpSum, StringFormat='ΣHP: {0} · '}"
+                                   Style="{StaticResource BodyText}" FontSize="12"/>
+                        <TextBlock Text="{Binding ArmyBAlive}" Style="{StaticResource BodyText}" FontSize="12"/>
+                        <TextBlock Text=" / " Style="{StaticResource BodyText}" FontSize="12"/>
+                        <TextBlock Text="{Binding ArmyBTotal}" Style="{StaticResource BodyText}" FontSize="12"/>
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding ArmyBUnits}" HorizontalAlignment="Right">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:UnitViewModel}">
+                                <Rectangle Width="16" Height="7" Margin="1,0"
+                                           Fill="{StaticResource ArmyBBrush}"
+                                           Opacity="{Binding HpRatio}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ══ 1: ИНДИКАТОР ПОСТРОЕНИЯ (не кликабельный — только показывает) ══ -->
+        <Border Grid.Row="1"
+                Background="{StaticResource BackgroundMidBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                Padding="8,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border x:Name="NarrowTab" Padding="20,8" Margin="2,0">
+                    <TextBlock Text="УЗКИЙ МОСТ" Style="{StaticResource LabelText}" FontSize="10"/>
+                </Border>
+                <Border x:Name="WideTab" Padding="20,8" Margin="2,0">
+                    <TextBlock Text="ШИРОКИЙ · 3" Style="{StaticResource LabelText}" FontSize="10"/>
+                </Border>
+                <Border x:Name="WallTab" Padding="20,8" Margin="2,0">
+                    <TextBlock Text="СТЕНКА" Style="{StaticResource LabelText}" FontSize="10"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ══ 2: ПОЛЕ БОЯ + САЙДБАР ══ -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="195"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Поле боя -->
+            <ctrl:BattleCanvas Grid.Column="0" x:Name="TheBattleCanvas"
+                               ArmyAUnits="{Binding ArmyAUnits}"
+                               ArmyBUnits="{Binding ArmyBUnits}"
+                               FormationType="{Binding FormationType}"/>
+
+            <!-- Сайдбар -->
+            <Border Grid.Column="1"
+                    Background="{StaticResource BackgroundDarkBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1,0,0,0"
+                    Padding="10,14">
+                <StackPanel>
+                    <TextBlock Text="ХОД" Style="{StaticResource LabelText}" Margin="0,0,0,6"/>
+                    <Button Content="СЛЕДУЮЩИЙ ХОД"
+                            Style="{StaticResource AccentButton}"
+                            Command="{Binding NextTurnCommand}"
+                            FontSize="11" Padding="6,10"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,4">
+                        <Button.ToolTip><ToolTip Content="Пробел"/></Button.ToolTip>
+                    </Button>
+                    <Button Content="АВТОБОЙ ДО КОНЦА"
+                            Style="{StaticResource GoldButton}"
+                            Command="{Binding AutoBattleCommand}"
+                            FontSize="10" Padding="6,7"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,14">
+                        <Button.ToolTip><ToolTip Content="A"/></Button.ToolTip>
+                    </Button>
+
+                    <TextBlock Text="ИСТОРИЯ" Style="{StaticResource LabelText}" Margin="0,0,0,6"/>
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="↺ ОТМЕНА"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding UndoCommand}"
+                                FontSize="10" Padding="4,7">
+                            <Button.ToolTip><ToolTip Content="Z"/></Button.ToolTip>
+                        </Button>
+                        <Button Grid.Column="2" Content="↻ ПОВТОР"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding RedoCommand}"
+                                FontSize="10" Padding="4,7">
+                            <Button.ToolTip><ToolTip Content="Y"/></Button.ToolTip>
+                        </Button>
+                    </Grid>
+                    <Button Content="ПОЛНЫЙ ЖУРНАЛ"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ShowFullLogCommand}"
+                            FontSize="10" Padding="6,7"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,14"/>
+
+                    <TextBlock Text="УПРАВЛЕНИЕ" Style="{StaticResource LabelText}" Margin="0,0,0,6"/>
+                    <Button Content="СОХРАНИТЬ"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding SaveCommand}"
+                            FontSize="10" Padding="6,7"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,4">
+                        <Button.ToolTip><ToolTip Content="S"/></Button.ToolTip>
+                    </Button>
+                    <!-- СМЕНИТЬ ПОСТРОЕНИЕ — открывает мини-меню -->
+                    <Button Content="СМЕНИТЬ ПОСТРОЕНИЕ"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding OpenFormationPickerCmd}"
+                            FontSize="10" Padding="6,7"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,20">
+                        <Button.ToolTip><ToolTip Content="F"/></Button.ToolTip>
+                    </Button>
+
+                    <Button Content="← В МЕНЮ"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding BackToMenuCommand}"
+                            FontSize="10" Padding="6,9"
+                            HorizontalAlignment="Stretch">
+                        <Button.ToolTip><ToolTip Content="Esc"/></Button.ToolTip>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ══ 3: РАЗДЕЛИТЕЛЬ ══ -->
+        <GridSplitter Grid.Row="3" Height="5" HorizontalAlignment="Stretch"
+                      Background="{StaticResource BorderBrush}" ResizeDirection="Rows"
+                      ResizeBehavior="PreviousAndNext"/>
+
+        <!-- ══ 4: ЖУРНАЛ ══ -->
+        <Border Grid.Row="4"
+                Background="{StaticResource BackgroundDarkBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="14,6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="ЖУРНАЛ СОБЫТИЙ"
+                           Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
+                <ScrollViewer Grid.Row="1" x:Name="LogScroll" VerticalScrollBarVisibility="Auto" CanContentScroll="False">
+                    <ItemsControl ItemsSource="{Binding EventLog}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:BattleLogEntry}">
+                                <TextBlock Text="{Binding Text}"
+                                           Foreground="{Binding Color}"
+                                           FontSize="11"
+                                           FontFamily="Consolas, Courier New"
+                                           Margin="0,1"
+                                           TextWrapping="NoWrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- ══ ОВЕРЛЕЙ: ВЫБОР ПОСТРОЕНИЯ ══ -->
+        <Grid Grid.RowSpan="5"
+              Visibility="{Binding ShowFormationPicker, Converter={StaticResource BoolToVis}}">
+            <Rectangle Fill="{StaticResource OverlayBrush}"/>
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{StaticResource BackgroundCardBrush}"
+                    BorderBrush="{StaticResource GoldBrush}"
+                    BorderThickness="1" Padding="36,28" MinWidth="380">
+                <StackPanel>
+                    <TextBlock Text="Выберите построение"
+                               FontFamily="{StaticResource CinzelFont}" FontSize="20"
+                               Foreground="{StaticResource GoldBrush}"
+                               HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <Button Content="УЗКИЙ МОСТ — 1 на 1"
+                            Style="{StaticResource GoldButton}"
+                            Command="{Binding SelectFormationCmd}"
+                            CommandParameter="BridgeFormation"
+                            HorizontalAlignment="Stretch" Padding="12,12" Margin="0,0,0,8" FontSize="13"/>
+                    <Button Content="ШИРОКИЙ МОСТ — 3 на 3"
+                            Style="{StaticResource GoldButton}"
+                            Command="{Binding SelectFormationCmd}"
+                            CommandParameter="WideBridgeFormation"
+                            HorizontalAlignment="Stretch" Padding="12,12" Margin="0,0,0,8" FontSize="13"/>
+                    <Button Content="СТЕНКА НА СТЕНКУ — все против всех"
+                            Style="{StaticResource GoldButton}"
+                            Command="{Binding SelectFormationCmd}"
+                            CommandParameter="WallFormation"
+                            HorizontalAlignment="Stretch" Padding="12,12" Margin="0,0,0,16" FontSize="13"/>
+                    <Button Content="— ОТМЕНА —"
+                            Style="{StaticResource SecondaryButton}"
+                            HorizontalAlignment="Center"
+                            Padding="20,8"
+                            Click="CloseFormationPicker_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ══ ОВЕРЛЕЙ: БИТВА ОКОНЧЕНА ══ -->
+        <Grid Grid.RowSpan="5"
+              Visibility="{Binding ShowGameOver, Converter={StaticResource BoolToVis}}">
+            <Rectangle Fill="{StaticResource OverlayBrush}"/>
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{StaticResource BackgroundCardBrush}"
+                    BorderBrush="{StaticResource GoldBrush}"
+                    BorderThickness="1" Padding="40,32" MinWidth="460">
+                <StackPanel>
+                    <TextBlock Text="Битва окончена"
+                               FontFamily="{StaticResource CinzelFont}" FontSize="28" FontWeight="Bold"
+                               Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center"/>
+                    <Separator Background="{StaticResource BorderGoldBrush}" Height="1" Margin="0,12"/>
+                    <TextBlock Text="{Binding WinnerName, StringFormat='Победила {0}'}"
+                               FontFamily="{StaticResource CinzelFont}" FontSize="18" FontStyle="Italic"
+                               Foreground="{StaticResource GoldBrightBrush}"
+                               HorizontalAlignment="Center" Margin="0,0,0,24"/>
+                    <Grid Margin="0,0,0,28">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding TotalRounds}"
+                                       FontFamily="{StaticResource CinzelFont}" FontSize="28"
+                                       Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="раундов" Style="{StaticResource LabelText}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding TotalDeaths}"
+                                       FontFamily="{StaticResource CinzelFont}" FontSize="28"
+                                       Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="потерь" Style="{StaticResource LabelText}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding BattleDurationText}"
+                                       FontFamily="{StaticResource CinzelFont}" FontSize="28"
+                                       Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="длительность" Style="{StaticResource LabelText}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="ИГРАТЬ СНОВА"
+                                Style="{StaticResource AccentButton}"
+                                Command="{Binding PlayAgainCommand}" Padding="8,10"/>
+                        <Button Grid.Column="2" Content="ПОЛНЫЙ ЖУРНАЛ"
+                                Style="{StaticResource GoldButton}"
+                                Command="{Binding ShowFullLogCommand}" Padding="8,10"/>
+                        <Button Grid.Column="4" Content="ГЛАВНОЕ МЕНЮ"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding BackToMenuCommand}" Padding="8,10"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

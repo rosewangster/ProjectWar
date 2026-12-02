@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>BattleOfKingdoms</RootNamespace>
+    <AssemblyName>project_war</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- ── Исключаем obj/bin подпапок — иначе SDK подхватит старые .g.cs ── -->
+  <ItemGroup>
+    <Compile Remove="BattleOfKingdoms_WPF\obj\**\*.cs" />
+    <Compile Remove="BattleOfKingdoms_WPF\bin\**\*.cs" />
+    <Page   Remove="BattleOfKingdoms_WPF\obj\**\*.xaml" />
+    <Page   Remove="BattleOfKingdoms_WPF\bin\**\*.xaml" />
+  </ItemGroup>
+
+  <!-- ── Исключаем консольный UI ───────────────────────────────────────── -->
+  <ItemGroup>
+    <Compile Remove="Program.cs" />
+    <Compile Remove="UI\ConsoleUserInterface.cs" />
+    <Compile Remove="UI\ConsoleHelpers.cs" />
+    <Compile Remove="UI\Interfaces\IUserInterface.cs" />
+    <Compile Remove="UI\Core\*.cs" />
+  </ItemGroup>
+
+  <!-- ── App.xaml — явная точка входа WPF (файл в подпапке) ───────────── -->
+  <ItemGroup>
+    <ApplicationDefinition Remove="**" />
+    <ApplicationDefinition Include="BattleOfKingdoms_WPF\App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+  </ItemGroup>
+
+  <!-- ── Шрифты ────────────────────────────────────────────────────────── -->
+  <ItemGroup>
+    <Resource Include="BattleOfKingdoms_WPF\Resources\Fonts\**\*.*" />
+  </ItemGroup>
+
+  <!-- ── Внешняя DLL (Гуляй-город) ────────────────────────────────────── -->
+  <ItemGroup>
+    <Reference Include="MedievalRussia">
+      <HintPath>ExternalLibs\MedievalRussia.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- ── NuGet ─────────────────────────────────────────────────────────── -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.122" />
+    <PackageReference Include="NetCoreAudio" Version="2.0.1" />
+  </ItemGroup>
+
+  <!-- ── Звуки рядом с exe ─────────────────────────────────────────────── -->
+  <ItemGroup>
+    <None Update="sounds\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

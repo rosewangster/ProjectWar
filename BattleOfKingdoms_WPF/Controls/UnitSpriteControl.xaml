@@ -1,0 +1,79 @@
+<UserControl x:Class="BattleOfKingdoms.Controls.UnitSpriteControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="64" Height="90">
+
+    <!-- Корневой Canvas — НЕ флипуется, текст читается нормально -->
+    <Canvas x:Name="SpriteCanvas" Width="64" Height="90">
+
+        <!-- ── Только спрайт юнита получает флип ─────────────────────── -->
+        <Canvas x:Name="SpriteBody" Canvas.Left="0" Canvas.Top="0"
+                Width="64" Height="84"
+                RenderTransformOrigin="0.5,0.5">
+            <Canvas.RenderTransform>
+                <!-- FlipTransform: ScaleX=-1 для армии Б, =1 для армии А -->
+                <ScaleTransform x:Name="FlipTransform" ScaleX="1"/>
+            </Canvas.RenderTransform>
+        </Canvas>
+
+        <!-- ── HP-бар и текст — вне флипа, цифры читаются нормально ─── -->
+        <Border x:Name="HpBarBg"
+                Canvas.Left="2" Canvas.Top="-14"
+                Width="60" Height="8"
+                Background="#55000000"
+                BorderBrush="#44FFFFFF"
+                BorderThickness="1">
+            <Border x:Name="HpBarFill"
+                    Width="58" Height="6"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Background="#FF44BB55"
+                    Margin="1,0,0,0"/>
+        </Border>
+
+        <!-- HP текст (не флипуется!) -->
+        <TextBlock x:Name="HpText"
+                   Canvas.Left="2" Canvas.Top="-28"
+                   FontSize="9"
+                   Foreground="#FFC9A14A"
+                   FontFamily="Consolas"
+                   HorizontalAlignment="Center"/>
+
+        <!-- Бафф-теги -->
+        <StackPanel x:Name="BuffPanel"
+                    Canvas.Left="0" Canvas.Top="-42"
+                    Orientation="Horizontal"/>
+
+        <!-- Активный кружок под ногами -->
+        <Ellipse x:Name="ActiveRing"
+                 Canvas.Left="7" Canvas.Top="74"
+                 Width="50" Height="14"
+                 Stroke="#FFC9A14A" StrokeThickness="2"
+                 StrokeDashArray="4 3"
+                 Fill="Transparent"
+                 Visibility="Collapsed"/>
+
+        <!-- Вспышка урона -->
+        <Rectangle x:Name="DamageFlash"
+                   Canvas.Left="0" Canvas.Top="0"
+                   Width="64" Height="90"
+                   Fill="Red" Opacity="0"
+                   IsHitTestVisible="False"/>
+
+        <!-- Вспышка лечения -->
+        <Rectangle x:Name="HealFlash"
+                   Canvas.Left="0" Canvas.Top="0"
+                   Width="64" Height="90"
+                   Fill="#FF44FFAA" Opacity="0"
+                   IsHitTestVisible="False"/>
+
+        <!-- Смерть — крест -->
+        <Canvas x:Name="DeathMark" Visibility="Collapsed"
+                Canvas.Left="0" Canvas.Top="0">
+            <Line X1="8" Y1="8" X2="56" Y2="56"
+                  Stroke="#FFFF4444" StrokeThickness="3"/>
+            <Line X1="56" Y1="8" X2="8" Y2="56"
+                  Stroke="#FFFF4444" StrokeThickness="3"/>
+        </Canvas>
+    </Canvas>
+</UserControl>

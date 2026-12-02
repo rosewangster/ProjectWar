@@ -1,0 +1,165 @@
+<UserControl x:Class="BattleOfKingdoms.Views.MainMenuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:BattleOfKingdoms.Helpers"
+             xmlns:ctrls="clr-namespace:BattleOfKingdoms.Controls"
+             Background="{StaticResource BackgroundDeepBrush}">
+
+    <UserControl.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="420"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ── ЛЕВАЯ ПАНЕЛЬ ── -->
+        <Border Grid.Column="0"
+                Background="{StaticResource BackgroundDarkBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,1,0"
+                Padding="48,60,48,40">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок -->
+                <TextBlock Grid.Row="0"
+                           Text="Битва"
+                           FontFamily="{StaticResource CinzelFont}"
+                           FontSize="52" FontWeight="Bold"
+                           Foreground="{StaticResource GoldBrush}"
+                           LineHeight="52" Margin="0,0,0,0"/>
+                <TextBlock Grid.Row="1"
+                           Text="Королевств"
+                           FontFamily="{StaticResource CinzelFont}"
+                           FontSize="52" FontWeight="Bold"
+                           Foreground="{StaticResource GoldBrush}"
+                           Margin="0,0,0,8"/>
+                <TextBlock Grid.Row="2"
+                           Text="ХРОНИКИ СРАЖЕНИЙ"
+                           Style="{StaticResource SubheadText}"
+                           Margin="0,0,0,20"/>
+
+                <TextBlock Grid.Row="2"
+                           Text="Соберите армию в рамках бюджета, выберите построение и поведите её в бой под знамёна своего рода."
+                           Style="{StaticResource SmallText}"
+                           Margin="0,22,0,0"
+                           TextWrapping="Wrap"/>
+
+                <!-- Кнопки меню -->
+                <StackPanel Grid.Row="4" Margin="0,0,0,24">
+
+                    <Button Command="{Binding NewGameCommand}"
+                            Style="{StaticResource MenuItemButton}"
+                            Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="32"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="I"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}"
+                                       FontSize="14"/>
+                            <TextBlock Grid.Column="1" Text="НОВАЯ ИГРА"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}"
+                                       FontSize="14"/>
+                            <TextBlock Grid.Column="2" Text="›"
+                                       FontSize="16"
+                                       Foreground="{StaticResource GoldDimBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding LoadGameCommand}"
+                            Style="{StaticResource MenuItemButton}"
+                            Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="32"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="II"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}" FontSize="14"/>
+                            <TextBlock Grid.Column="1" Text="ЗАГРУЗИТЬ ИГРУ"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}"
+                                       FontSize="14"/>
+                            <TextBlock Grid.Column="2" Text="›"
+                                       FontSize="16"
+                                       Foreground="{StaticResource GoldDimBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding SettingsCommand}"
+                            Style="{StaticResource MenuItemButton}"
+                            Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="32"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="III"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}" FontSize="14"/>
+                            <TextBlock Grid.Column="1" Text="НАСТРОЙКИ"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}"
+                                       FontSize="14"/>
+                            <TextBlock Grid.Column="2" Text="›"
+                                       FontSize="16"
+                                       Foreground="{StaticResource GoldDimBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding ExitCommand}"
+                            Style="{StaticResource MenuItemButton}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="32"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="IV"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}" FontSize="14"/>
+                            <TextBlock Grid.Column="1" Text="ВЫХОД"
+                                       FontFamily="{StaticResource CinzelFont}"
+                                       Foreground="{StaticResource GoldBrush}"
+                                       FontSize="14"/>
+                            <TextBlock Grid.Column="2" Text="›"
+                                       FontSize="16"
+                                       Foreground="{StaticResource GoldDimBrush}"/>
+                        </Grid>
+                    </Button>
+                </StackPanel>
+
+                <!-- Версия / подпись -->
+                <TextBlock Grid.Row="5"
+                           Text="V 1.0  ·  BATTLE OF KINGDOMS  ·  2026"
+                           Style="{StaticResource LabelText}"
+                           FontSize="10"
+                           Foreground="{StaticResource TextDimBrush}"/>
+            </Grid>
+        </Border>
+
+        <!-- ── ПРАВАЯ ПАНЕЛЬ — превью поля боя ── -->
+        <Border Grid.Column="1" ClipToBounds="True"
+>
+            <ctrls:MenuBattlefieldPreview/>
+        </Border>
+    </Grid>
+</UserControl>

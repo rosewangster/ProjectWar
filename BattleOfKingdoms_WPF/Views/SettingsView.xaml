@@ -1,0 +1,98 @@
+<UserControl x:Class="BattleOfKingdoms.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundDeepBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="460"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="1" VerticalAlignment="Center"
+                Background="{StaticResource BackgroundCardBrush}"
+                BorderBrush="{StaticResource BorderGoldBrush}"
+                BorderThickness="1" Padding="40,32">
+            <StackPanel>
+                <TextBlock Text="Настройки" Style="{StaticResource TitleText}" FontSize="30" Margin="0,0,0,24"/>
+
+                <!-- Логирование -->
+                <Border Background="{StaticResource BackgroundMidBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                        Padding="16,12" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Логирование урона"
+                                       Foreground="{StaticResource TextPrimaryBrush}" FontSize="14"/>
+                            <TextBlock Text="Показывать события боя в журнале (атаки, исцеления, смерти)"
+                                       Style="{StaticResource SmallText}"/>
+                        </StackPanel>
+                        <CheckBox Grid.Column="1"
+                                  IsChecked="{Binding DamageLogging, Mode=TwoWay}"
+                                  VerticalAlignment="Center" Margin="16,0,0,0"
+                                  Style="{StaticResource GoldCheckBox}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Звук смерти -->
+                <Border Background="{StaticResource BackgroundMidBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                        Padding="16,12" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Звук гибели юнита"
+                                       Foreground="{StaticResource TextPrimaryBrush}" FontSize="14"/>
+                            <TextBlock Text="Воспроизводить звук при гибели юнита"
+                                       Style="{StaticResource SmallText}"/>
+                        </StackPanel>
+                        <CheckBox Grid.Column="1"
+                                  IsChecked="{Binding DeathSound, Mode=TwoWay}"
+                                  VerticalAlignment="Center" Margin="16,0,0,0"
+                                  Style="{StaticResource GoldCheckBox}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Полноэкранный режим -->
+                <Border Background="{StaticResource BackgroundMidBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                        Padding="16,12" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Полноэкранный режим"
+                                       Foreground="{StaticResource TextPrimaryBrush}" FontSize="14"/>
+                            <TextBlock Text="Развернуть окно на весь экран"
+                                       Style="{StaticResource SmallText}"/>
+                        </StackPanel>
+                        <CheckBox Grid.Column="1"
+                                  IsChecked="{Binding Fullscreen, Mode=TwoWay}"
+                                  VerticalAlignment="Center" Margin="16,0,0,0"
+                                  Style="{StaticResource GoldCheckBox}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Папка сохранений -->
+                <TextBlock Text="ПАПКА СОХРАНЕНИЙ" Style="{StaticResource LabelText}" Margin="0,12,0,6"/>
+                <TextBox Text="{Binding SavedGamesDir, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         FontSize="11" Padding="8,6" Margin="0,0,0,4"/>
+                <TextBlock Text="Сюда сохраняются и откуда загружаются игры."
+                           Style="{StaticResource SmallText}" Margin="0,0,0,24"/>
+
+                <Button Content="← НАЗАД" Style="{StaticResource GoldButton}"
+                        Command="{Binding BackCommand}"
+                        HorizontalAlignment="Left" Padding="20,10"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
